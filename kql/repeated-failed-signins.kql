@@ -13,3 +13,4 @@ SigninLogs
     by UserPrincipalName
 | where FailedAttempts >= 5
 | sort by FailedAttempts desc
+ 
