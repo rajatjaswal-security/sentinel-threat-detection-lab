@@ -1,0 +1,15 @@
+// Detection Name: Repeated Failed Sign-ins
+// Purpose: Identify accounts with repeated authentication failures
+// Environment: Personal Microsoft Sentinel lab
+// Author: Rajat Jaswal
+
+SigninLogs
+| where ResultType != 0
+| summarize
+    FailedAttempts = count(),
+    FirstFailure = min(TimeGenerated),
+    LastFailure = max(TimeGenerated),
+    SourceIPs = make_set(IPAddress, 10)
+    by UserPrincipalName
+| where FailedAttempts >= 5
+| sort by FailedAttempts desc
